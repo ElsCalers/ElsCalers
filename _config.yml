@@ -1,7 +1,7 @@
 title: Els Calers
 description: Blog en català sobre inversions i finances personals
 url: "https://elscalers.github.io"
-baseurl: "/elscalers"
+baseurl: "/ElsCalers"
 lang: ca
 markdown: kramdown
 exclude:
