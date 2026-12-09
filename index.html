@@ -1,4 +1,9 @@
---- layout: default title: Inici --- {% assign articles = site.pages | where_exp: "item", "item.blogger_id" | where_exp: "item", "item.permalink contains '/20'" | sort: "date" | reverse %} {% assign visibles = articles | slice: 0, 6 %}
+---
+layout: default
+title: Inici
+---
+
+{% assign articles = site.pages | where_exp: "item", "item.blogger_id" | where_exp: "item", "item.permalink contains '/20'" | sort: "date" | reverse %} {% assign visibles = articles | slice: 0, 6 %}
 {% for article in visibles %}
 {{ article.title | escape }}
 {{ article.date | date: "%d/%m/%Y" }}
