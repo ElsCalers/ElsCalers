@@ -5,9 +5,32 @@ layout: "default"
   <h2>{{ page.title | escape }}</h2>
   <p class="date">{{ page.date | date: "%d/%m/%Y" }}</p>
   <div class="post-body">{{ content }}</div>
+  
   {% if page.tags.size > 0 %}
-  <p class="tags">Etiquetes: 
+  <p class="tags">
+    Etiquetes:
+
+    {% assign totes_etiquetes = '' | split: ',' %}
+    {% assign articles = site.pages | where_exp: "item", "item.date" | where_exp: "item", "item.permalink contains '/20'" %}
+
+    {% for article in articles %}
+      {% if article.tags %}
+        {% assign totes_etiquetes = totes_etiquetes | concat: article.tags %}
+      {% endif %}
+    {% endfor %}
+
+    {% assign totes_etiquetes = totes_etiquetes | uniq | sort_natural %}
+
     {% for tag in page.tags %}
-    <span>{{ tag }}</span>
-    {% endfor %}</p>
-  {% endif %}</article>
+      {% for etiqueta in totes_etiquetes %}
+        {% if tag == etiqueta %}
+          <a href="{{ '/etiquetes.html' | relative_url }}#tema-{{ forloop.index }}">
+            {{ tag | escape }}
+          </a>
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+
+  </p>
+{% endif %}
+</article>
