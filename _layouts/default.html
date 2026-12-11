@@ -1,1 +1,42 @@
-<!doctype html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% if page.title %}{{ page.title | escape }} | {% endif %}Els Calers</title><meta name="description" content="Blog en català sobre inversions i finances personals"><link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}"></head><body><div class="site"><header class="header"><h1><a href="{{ '/' | relative_url }}">Els Calers</a></h1><p>Blog en català sobre inversions i finances personals</p></header><nav class="topnav"><a href="{{ "/p/la-meva-cartera.html" | relative_url }}">La meva cartera</a><a href="{{ "/p/llibres-recomanats.html" | relative_url }}">Llibres recomanats</a><a href="{{ "/p/recursos-online.html" | relative_url }}">Recursos online</a></nav><div class="columns"><main>{{ content }}</main><aside><section><h3>Els Calers</h3><p>Inversor particular</p><p>Aprenent sobre inversions i finances personals i compartint informació, opinions i experiències al blog.</p></section><section><h3>Continguts</h3><a href="{{ '/p/inici.html' | relative_url }}">Sobre el blog</a><a href="{{ '/p/contacta.html' | relative_url }}">Contacta amb Els Calers</a></section><section><h3>Entrades segons tema</h3><a href="{{ '/etiquetes.html' | relative_url }}">Veure etiquetes</a></section><section><h3>Entrades segons data</h3><a href="{{ '/arxiu.html' | relative_url }}">Veure arxiu</a></section></aside></div><footer>Els Calers · Blog sobre inversions i finances personals en català</footer></div></body></html>
+<!doctype html><html lang="ca">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{% if page.title %}{{ page.title | escape }} | {% endif %}Els Calers</title>
+    <meta name="description" content="{{ page.description | default: site.description | escape }}">
+    <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}"></head>
+  <body><div class="site"><header class="header">
+    <h1>
+      <a href="{{ '/' | relative_url }}">Els Calers</a>
+    </h1>
+    <p>Blog en català sobre inversions i finances personals</p>
+  </header>
+    <nav class="topnav">
+      <a href="{{ "/p/la-meva-cartera.html" | relative_url }}">La meva cartera</a>
+      <a href="{{ "/p/llibres-recomanats.html" | relative_url }}">Llibres recomanats</a>
+      <a href="{{ "/p/recursos-online.html" | relative_url }}">Recursos online</a>
+    </nav>
+    <div class="columns">
+      <main>{{ content }}</main>
+      <aside>
+        <section>
+          <h3>Els Calers</h3>
+          <p>Inversor particular</p>
+          <p>Aprenent sobre inversions i finances personals i compartint informació, opinions i experiències al blog.</p>
+        </section>
+        <section>
+          <h3>Continguts</h3>
+          <a href="{{ '/p/inici.html' | relative_url }}">Sobre el blog</a>
+          <a href="{{ '/p/contacta.html' | relative_url }}">Contacta amb Els Calers</a>
+        </section>
+        <section>
+          <h3>Entrades segons tema</h3>
+          <a href="{{ '/etiquetes.html' | relative_url }}">Veure etiquetes</a>
+        </section>
+        <section>
+          <h3>Entrades segons data</h3>
+          <a href="{{ '/arxiu.html' | relative_url }}">Veure arxiu</a>
+        </section>
+      </aside>
+    </div><footer>Els Calers · Blog sobre inversions i finances personals en català</footer>
+  </div>
+  </body>
+</html>
