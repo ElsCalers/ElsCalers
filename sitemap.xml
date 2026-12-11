@@ -16,10 +16,6 @@ layout: null
 
     <url>
       <loc>{{ pagina.url | absolute_url | xml_escape }}</loc>
-
-      {% if pagina.date %}
-      <lastmod>{{ pagina.date | date: "%Y-%m-%d" }}</lastmod>
-      {% endif %}
     </url>
 
   {% endfor %}
