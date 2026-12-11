@@ -1,0 +1,27 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- Portada del blog -->
+  <url>
+    <loc>{{ '/' | absolute_url | xml_escape }}</loc>
+  </url>
+
+  <!-- Articles i pàgines publicades -->
+  {% assign pagines = site.pages | where_exp: "item", "item.url contains '.html'" | sort: "url" %}
+
+  {% for pagina in pagines %}
+
+    <url>
+      <loc>{{ pagina.url | absolute_url | xml_escape }}</loc>
+
+      {% if pagina.date %}
+      <lastmod>{{ pagina.date | date: "%Y-%m-%d" }}</lastmod>
+      {% endif %}
+    </url>
+
+  {% endfor %}
+
+</urlset>
