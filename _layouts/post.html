@@ -33,4 +33,222 @@ layout: "default"
 
   </p>
 {% endif %}
+<!-- ARTICLES RELACIONATS -->
+
+<section class="articles-relacionats" id="articles-relacionats" hidden>
+
+  <h3>També et pot interessar</h3>
+
+  <ul id="llista-relacionats"></ul>
+
+</section>
+
+<!-- DADES PER AL MOTOR DE RECOMANACIONS -->
+
+{% assign articles = site.pages | where_exp: "item", "item.date" | where_exp: "item", "item.permalink contains '/20'" %}
+
+<div id="dades-relacionats" hidden>
+
+  {% for article in articles %}
+
+    <div
+      class="dada-article"
+      data-url="{{ article.url | relative_url }}"
+      data-title="{{ article.title | escape }}"
+      data-description="{{ article.description | default: '' | escape }}"
+      data-tags="{{ article.tags | join: '|' | escape }}"
+      data-content="{{ article.content | strip_html | normalize_whitespace | truncatewords: 150 | escape }}"
+    ></div>
+
+  {% endfor %}
+
+</div>
 </article>
+<style>
+
+.articles-relacionats {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #ddd;
+}
+
+.articles-relacionats h3 {
+  margin-bottom: 18px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #444;
+}
+
+.articles-relacionats ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.articles-relacionats li {
+  margin-bottom: 16px;
+}
+
+.articles-relacionats a {
+  font-size: 15px;
+}
+
+.articles-relacionats p {
+  margin: 4px 0 0;
+  color: #888;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+</style>
+
+<script type="module">
+
+import Fuse from "https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.min.mjs";
+
+(function () {
+
+  const contenidor = document.getElementById("articles-relacionats");
+  const llista = document.getElementById("llista-relacionats");
+
+  if (!contenidor || !llista) return;
+
+  const urlActual = "{{ page.url | relative_url }}";
+
+  const titolActual = {{ page.title | jsonify }};
+  const descripcioActual = {{ page.description | default: '' | jsonify }};
+  const etiquetesActuals = {{ page.tags | jsonify }};
+
+  const normalitzar = text =>
+    (text || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+
+  const etiquetesNormalitzades = etiquetesActuals.map(normalitzar);
+
+  // Recuperem les dades dels articles.
+
+  const articles = Array.from(
+    document.querySelectorAll(".dada-article")
+  )
+    .map(element => ({
+
+      url: element.dataset.url || "",
+      title: element.dataset.title || "",
+      description: element.dataset.description || "",
+      tags: (element.dataset.tags || "")
+        .split("|")
+        .filter(Boolean),
+      content: element.dataset.content || ""
+
+    }))
+    .filter(article => article.url !== urlActual);
+
+  if (!articles.length) return;
+
+  // Configuració de Fuse.js.
+
+  const fuse = new Fuse(articles, {
+
+    keys: [
+      { name: "title", weight: 0.45 },
+      { name: "description", weight: 0.35 },
+      { name: "tags", weight: 0.15 },
+      { name: "content", weight: 0.05 }
+    ],
+
+    includeScore: true,
+    shouldSort: true,
+    threshold: 0.4,
+    ignoreLocation: true,
+    ignoreDiacritics: true,
+    useTokenSearch: true,
+    tokenMatch: "any"
+
+  });
+
+  // Construïm la consulta a partir de l'article actual.
+
+  const consulta = [
+    titolActual,
+    descripcioActual
+  ].filter(Boolean).join(" ");
+
+  // Calculem les coincidències textuals.
+
+  const resultatsFuse = consulta
+    ? fuse.search(consulta)
+    : [];
+
+  const puntuacions = new Map();
+
+  resultatsFuse.forEach(resultat => {
+
+    puntuacions.set(
+      resultat.item.url,
+      1 - (resultat.score ?? 1)
+    );
+
+  });
+
+  // Combinem similitud textual i etiquetes compartides.
+
+  const recomanacions = articles
+    .map(article => {
+
+      const compartides = article.tags
+        .map(normalitzar)
+        .filter(tag => etiquetesNormalitzades.includes(tag))
+        .length;
+
+      const similitud = puntuacions.get(article.url) || 0;
+
+      // Prioritzem les etiquetes compartides.
+      const puntuacio =
+        compartides * 2 +
+        similitud;
+
+      return {
+        ...article,
+        puntuacio,
+        compartides
+      };
+
+    })
+    .filter(article => article.puntuacio > 0.15)
+    .sort((a, b) => b.puntuacio - a.puntuacio)
+    .slice(0, 4);
+
+  if (!recomanacions.length) return;
+
+  // Generem els enllaços de manera segura.
+
+  recomanacions.forEach(article => {
+
+    const li = document.createElement("li");
+
+    const enllac = document.createElement("a");
+    enllac.href = article.url;
+    enllac.textContent = article.title;
+
+    li.appendChild(enllac);
+
+    if (article.description) {
+
+      const descripcio = document.createElement("p");
+      descripcio.textContent = article.description;
+
+      li.appendChild(descripcio);
+
+    }
+
+    llista.appendChild(li);
+
+  });
+
+  contenidor.hidden = false;
+
+})();
+</script>
