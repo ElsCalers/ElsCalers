@@ -1,0 +1,175 @@
+---
+layout: default
+title: "Cercador"
+description: "Cerca articles sobre inversió i finances personals al blog Els Calers."
+---
+
+<section class="cercador">
+
+  <h2>Cerca al blog</h2>
+
+  <p>Busca articles d'Els Calers per paraules clau.</p>
+
+  <label for="cerca">Què vols buscar?</label>
+
+  <input
+    type="search"
+    id="cerca"
+    placeholder="Escriu una paraula o expressió..."
+    autocomplete="off"
+  >
+
+  <p id="comptador" aria-live="polite"></p>
+
+  <div id="resultats">
+
+    {% assign articles = site.pages | where_exp: "item", "item.date" | where_exp: "item", "item.permalink contains '/20'" | sort: "date" | reverse %}
+
+    {% for article in articles %}
+
+      <article
+        class="resultat-cerca"
+        data-search="{{ article.title | append: ' ' | append: article.description | append: ' ' | append: article.content | strip_html | normalize_whitespace | escape }}"
+      >
+
+        <h3>
+          <a href="{{ article.url | relative_url }}">
+            {{ article.title | escape }}
+          </a>
+        </h3>
+
+        <small>
+          {{ article.date | date: "%d/%m/%Y" }}
+        </small>
+
+        {% if article.description %}
+          <p>{{ article.description | escape }}</p>
+        {% endif %}
+
+      </article>
+
+    {% endfor %}
+
+  </div>
+
+</section>
+
+<style>
+
+.cercador label {
+  display: block;
+  margin: 20px 0 8px;
+}
+
+#cerca {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+#cerca:focus {
+  outline: 2px solid #26768b;
+  outline-offset: 2px;
+}
+
+#comptador {
+  margin: 15px 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.resultat-cerca {
+  padding: 18px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.resultat-cerca h3 {
+  margin: 0 0 5px;
+  font-size: 18px;
+  font-weight: normal;
+}
+
+.resultat-cerca small {
+  color: #999;
+}
+
+.resultat-cerca p {
+  margin: 8px 0;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+</style>
+
+<script>
+(function () {
+
+  const input = document.getElementById("cerca");
+
+  const resultats = Array.from(
+    document.querySelectorAll(".resultat-cerca")
+  );
+
+  const comptador = document.getElementById("comptador");
+
+  function normalitzar(text) {
+    return text
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+  }
+
+  const index = resultats.map(element => ({
+    element,
+    text: normalitzar(element.dataset.search || "")
+  }));
+
+  function cercar() {
+
+    const consulta = normalitzar(input.value.trim());
+
+    if (!consulta) {
+
+      resultats.forEach(element => {
+        element.hidden = true;
+      });
+
+      comptador.textContent =
+        "Escriu una paraula per començar.";
+
+      return;
+    }
+
+    const paraules = consulta.split(/\s+/).filter(Boolean);
+
+    let coincidencies = 0;
+
+    index.forEach(article => {
+
+      const coincideix = paraules.every(paraula =>
+        article.text.includes(paraula)
+      );
+
+      article.element.hidden = !coincideix;
+
+      if (coincideix) {
+        coincidencies++;
+      }
+
+    });
+
+    comptador.textContent =
+      coincidencies === 1
+        ? "1 article trobat."
+        : coincidencies + " articles trobats.";
+  }
+
+  input.addEventListener("input", cercar);
+
+  cercar();
+
+})();
+</script>
