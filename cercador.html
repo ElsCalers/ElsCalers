@@ -19,7 +19,9 @@ description: "Cerca articles sobre inversió i finances personals al blog Els Ca
     autocomplete="off"
   >
 
-  <p id="comptador" aria-live="polite"></p>
+  <p id="comptador" aria-live="polite">
+    Escriu una paraula per començar.
+  </p>
 
   <div id="resultats">
 
@@ -29,7 +31,11 @@ description: "Cerca articles sobre inversió i finances personals al blog Els Ca
 
       <article
         class="resultat-cerca"
-        data-search="{{ article.title | append: ' ' | append: article.description | append: ' ' | append: article.content | strip_html | normalize_whitespace | escape }}"
+        data-title="{{ article.title | escape }}"
+        data-description="{{ article.description | default: '' | escape }}"
+        data-tags="{{ article.tags | join: ' ' | escape }}"
+        data-content="{{ article.content | strip_html | normalize_whitespace | escape }}"
+        hidden
       >
 
         <h3>
@@ -42,7 +48,7 @@ description: "Cerca articles sobre inversió i finances personals al blog Els Ca
           {{ article.date | date: "%d/%m/%Y" }}
         </small>
 
-        {% if article.description %}
+        {% if article.description and article.description != "" %}
           <p>{{ article.description | escape }}</p>
         {% endif %}
 
@@ -85,6 +91,10 @@ description: "Cerca articles sobre inversió i finances personals al blog Els Ca
   border-bottom: 1px solid #eee;
 }
 
+.resultat-cerca[hidden] {
+  display: none !important;
+}
+
 .resultat-cerca h3 {
   margin: 0 0 5px;
   font-size: 18px;
@@ -97,43 +107,79 @@ description: "Cerca articles sobre inversió i finances personals al blog Els Ca
 
 .resultat-cerca p {
   margin: 8px 0;
-  color: #777;
-  font-size: 13px;
-  line-height: 1.6;
+  color: #888;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 </style>
+
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.min.js"></script>
 
 <script>
 (function () {
 
   const input = document.getElementById("cerca");
+  const contenidor = document.getElementById("resultats");
+  const comptador = document.getElementById("comptador");
 
-  const resultats = Array.from(
+  const elements = Array.from(
     document.querySelectorAll(".resultat-cerca")
   );
 
-  const comptador = document.getElementById("comptador");
+  // Preparem les dades dels articles.
 
-  function normalitzar(text) {
-    return text
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase();
+  const articles = elements.map((element, ordre) => ({
+    element: element,
+    ordre: ordre,
+    title: element.dataset.title || "",
+    description: element.dataset.description || "",
+    tags: element.dataset.tags || "",
+    content: element.dataset.content || ""
+  }));
+
+  // Comprovem que Fuse.js s'ha carregat.
+
+  if (typeof Fuse === "undefined") {
+    comptador.textContent =
+      "No s'ha pogut carregar el motor de cerca.";
+    return;
   }
 
-  const index = resultats.map(element => ({
-    element,
-    text: normalitzar(element.dataset.search || "")
-  }));
+  // Configuració del motor de cerca.
+
+  const fuse = new Fuse(articles, {
+
+    keys: [
+      { name: "title", weight: 0.45 },
+      { name: "description", weight: 0.25 },
+      { name: "tags", weight: 0.20 },
+      { name: "content", weight: 0.10 }
+    ],
+
+    includeScore: true,
+    shouldSort: true,
+
+    threshold: 0.35,
+    ignoreLocation: true,
+    ignoreDiacritics: true,
+
+    minMatchCharLength: 2,
+
+    useTokenSearch: true,
+    tokenMatch: "all"
+
+  });
+
+  // Funció de cerca.
 
   function cercar() {
 
-    const consulta = normalitzar(input.value.trim());
+    const consulta = input.value.trim();
 
     if (!consulta) {
 
-      resultats.forEach(element => {
+      elements.forEach(element => {
         element.hidden = true;
       });
 
@@ -143,31 +189,56 @@ description: "Cerca articles sobre inversió i finances personals al blog Els Ca
       return;
     }
 
-    const paraules = consulta.split(/\s+/).filter(Boolean);
+    // Fuse.js retorna els resultats per rellevància.
 
-    let coincidencies = 0;
+    const resultats = fuse.search(consulta);
 
-    index.forEach(article => {
+    // Amaguem els resultats anteriors.
 
-      const coincideix = paraules.every(paraula =>
-        article.text.includes(paraula)
-      );
+    elements.forEach(element => {
+      element.hidden = true;
+    });
 
-      article.element.hidden = !coincideix;
+    // Mostrem els nous resultats ordenats.
 
-      if (coincideix) {
-        coincidencies++;
-      }
+    resultats.forEach(resultat => {
+
+      const element = resultat.item.element;
+
+      element.hidden = false;
+
+      contenidor.appendChild(element);
 
     });
 
-    comptador.textContent =
-      coincidencies === 1
-        ? "1 article trobat."
-        : coincidencies + " articles trobats.";
+    // Actualitzem el comptador.
+
+    const total = resultats.length;
+
+    if (total === 0) {
+
+      comptador.textContent =
+        "No s'ha trobat cap article.";
+
+    } else if (total === 1) {
+
+      comptador.textContent =
+        "1 article trobat.";
+
+    } else {
+
+      comptador.textContent =
+        total + " articles trobats.";
+
+    }
+
   }
 
+  // Executem la cerca mentre escrivim.
+
   input.addEventListener("input", cercar);
+
+  // Estat inicial.
 
   cercar();
 
