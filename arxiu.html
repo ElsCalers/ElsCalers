@@ -32,6 +32,9 @@ description: "Consulta totes les entrades d'Els Calers, el blog en català sobre
     <li>
       <a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a>
       <small>({{ article.date | date: '%d/%m/%Y' }})</small>
+      {% if article.description and article.description != "" %}
+      {{ article.description | escape }}
+      {% endif %}
     </li>
 
     {% assign any_anterior = any_actual %}
@@ -64,5 +67,16 @@ description: "Consulta totes les entrades d'Els Calers, el blog en català sobre
 .arxiu-cronologic small {
   color: #888;
   white-space: nowrap;
+}
+
+.arxiu-cronologic .arxiu-article {
+  margin-bottom: 16px;
+}
+
+.arxiu-cronologic .arxiu-descripcio {
+  margin: 4px 0 10px;
+  color: #666;
+  font-size: 13px;
+  line-height: 1.6;
 }
 </style>
