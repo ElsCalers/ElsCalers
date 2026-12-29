@@ -10,10 +10,28 @@ title: Inici
   <h2><a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a></h2>
   <p class="date">{{ article.date | date: "%d/%m/%Y" }}</p>
   <div class="resum">{{ article.content | strip_html | normalize_whitespace | truncatewords: 145, "..." }}</div>
-  {% if article.tags.size > 0 %}
-  <p class="tags">Etiquetes: {% for etiqueta in article.tags %}<span>{{ etiqueta | escape }}</span>{% endfor %}</p>
-  {% endif %}
   <p><a href="{{ article.url | relative_url }}">Seguir llegint »</a></p>
+  {% if article.tags.size > 0 %}
+    <p class="tags">
+      Etiquetes:
+      {% assign totes_etiquetes = '' | split: ',' %}
+      {% for entrada in articles %}
+        {% if entrada.tags %}
+          {% assign totes_etiquetes = totes_etiquetes | concat: entrada.tags %}
+        {% endif %}
+      {% endfor %}
+      {% assign totes_etiquetes = totes_etiquetes | uniq | sort_natural %}
+      {% for etiqueta in article.tags %}
+        {% for tema in totes_etiquetes %}
+          {% if etiqueta == tema %}
+            <a href="{{ '/etiquetes.html' | relative_url }}#tema-{{ forloop.index }}">
+              {{ etiqueta | escape }}
+            </a>
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+    </p>
+  {% endif %}
 </article>
 {% endfor %}
 <p class="older"><a href="{{ '/arxiu.html' | relative_url }}">Missatges més antics »</a></p>
