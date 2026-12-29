@@ -1,15 +1,16 @@
-# Els Calers - còpia de prova
+# Els Calers
 
-Migració inicial des de Blogger a GitHub Pages. No modifica el blog original.
+Migració inicial des de Blogger a GitHub Pages:
 
-## Publicació
-Puja el contingut d'aquest ZIP a l'arrel del repositori `ElsCalers/elscalers` (no el ZIP com un únic fitxer). A Settings > Pages, selecciona Deploy from a branch, `main`, `/ (root)`.
-
-## Advertiments
-- Disseny aproximat: encara no és una reproducció fidel de la plantilla Blogger.
-- Les imatges es mantenen enllaçades a Blogger; s'inclou una còpia de les imatges exportades a `assets/blogger-images/`, però cal verificar i remapejar els enllaços abans de migrar el domini.
-- Els comentaris no estan incorporats al lloc públic.
-- Les URL dels articles i pàgines es basen en els noms originals de Blogger.
-- La portada mostra totes les entrades i no replica la paginació original.
-- Els esborranys i comentaris es guarden en el ZIP privat separat; NO el publiquis al repositori públic.
-- Revisar els enllaços, imatges i aspecte abans de canviar el DNS.
+- Importades totes les entrades i pàgines des de Blogger, es manté l'estructura (entrades classificades per any i mes).
+- Importades totes les imatges publicades (en procés de substitució dels enllaços a les imatges d'entrades i resta de pàgines).
+- Creada estructura general (default.html), amb el header, aside i footer amb els diferents enllaços a les diferents pàgines.
+- Creada estructura de la pàgina inicial (index.html), s'hi mostren les 6 darreres entrades amb un teaser del seu contingut.
+- Creada estructura dels posts (post.html), s'hi mostren 4 articles relacionats utilitzant Fuse.js.
+- Creada una primera versió del CSS (syle.css), pendent unificar amb el contingut dels diferents .html.
+- Nou arxiu cronològic d'entrades (arxiu.html), es mostra metadescripció de cada entrada.
+- Nou arxiu d'entrades segons etiqueta (etiquetes.html), també mostra metadescripció.
+- Nou cercador (cercador.html) utilitzant Fuse.js.
+- Pendent incorporar metadescripció a totes les entrades.
+- Pendent incorporar comentaris antics i formulari per a publicar nous comentaris.
+- Pendent revisar els enllaços, imatges i aspecte abans de canviar el DNS.
