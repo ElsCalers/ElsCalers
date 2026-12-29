@@ -4,7 +4,7 @@ Migració inicial des de Blogger a GitHub Pages:
 
 - Importades totes les entrades i pàgines des de Blogger, es manté l'estructura (entrades classificades per any i mes).
 - Importades totes les imatges publicades (en procés de substitució dels enllaços a les imatges d'entrades i resta de pàgines).
-- Crat _config.yml.
+- Creat _config.yml provisional (pendent actualitzar un cop es canviï el DNS).
 - Creada estructura general (default.html), amb el header, aside i footer amb els diferents enllaços a les diferents pàgines.
 - Creada estructura de la pàgina inicial (index.html), s'hi mostren les 6 darreres entrades amb un teaser del seu contingut.
 - Creada estructura dels posts (post.html), s'hi mostren 4 articles relacionats utilitzant Fuse.js.
