@@ -253,6 +253,52 @@ import Fuse from "https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.min.mjs";
 })();
 </script>
 
+<!-- ========================================
+     COMENTARIS PUBLICATS
+     ======================================== -->
+
+{% assign comentaris_article = site.data.comentaris.comentaris
+   | where: "article", page.permalink
+   | sort: "data" %}
+
+{% if comentaris_article.size > 0 %}
+
+<section class="comentaris-publicats" id="comentaris">
+
+  <h3>
+    Comentaris ({{ comentaris_article.size }})
+  </h3>
+
+  {% for comentari in comentaris_article %}
+
+    <article class="comentari">
+
+      <div class="comentari-capcalera">
+
+        <strong class="comentari-autor">
+          {{ comentari.autor | escape }}
+        </strong>
+
+        <time
+          class="comentari-data"
+          datetime="{{ comentari.data }}">
+          {{ comentari.data | date: "%d/%m/%Y" }}
+        </time>
+
+      </div>
+
+      <div class="comentari-text">
+        {{ comentari.text | escape | newline_to_br }}
+      </div>
+
+    </article>
+
+  {% endfor %}
+
+</section>
+
+{% endif %}
+
 <!-- FORMULARI DE COMENTARIS D'ELS CALERS -->
 
 <section class="formulari-comentaris" id="deixa-un-comentari">
