@@ -38,3 +38,92 @@ aside a { display:block; margin:7px 0; }
 footer { padding:25px 30px; text-align:center; color:#999; font-size:12px; border-top:1px solid var(--line); }
 @media(max-width:800px) { .columns { grid-template-columns:minmax(0,1fr) 220px; gap:25px; padding:25px; } .header h1 { font-size:40px; } }
 @media(max-width:650px) { .site { width:100%; } .header { padding:35px 15px 24px; } .header h1 { font-size:36px; } .topnav a { padding:10px 12px; } .columns { display:block; padding:22px 18px; } .teaser h2, .article h2 { font-size:23px; } aside { margin-top:32px; padding-top:26px; border-top:1px solid var(--line); } }
+/* FORMULARI DE COMENTARIS */
+
+.formulari-comentaris {
+  margin-top: 40px;
+  padding-top: 25px;
+  border-top: 1px solid #ddd;
+}
+
+.formulari-comentaris h3 {
+  margin: 0 0 12px;
+  font-size: 19px;
+  font-weight: 500;
+  color: #444;
+}
+
+.formulari-comentaris .comentaris-introduccio {
+  margin-bottom: 22px;
+  color: #666;
+  font-size: 14px;
+}
+
+.formulari-comentaris label {
+  display: block;
+  margin: 16px 0 6px;
+  color: #555;
+  font-size: 14px;
+}
+
+.formulari-comentaris input,
+.formulari-comentaris textarea {
+  display: block;
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.formulari-comentaris textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+.formulari-comentaris input:focus,
+.formulari-comentaris textarea:focus {
+  outline: 2px solid #26768b;
+  outline-offset: 2px;
+}
+
+.formulari-comentaris .comentaris-avis {
+  margin: 15px 0;
+  color: #888;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.formulari-comentaris button {
+  padding: 11px 24px;
+  background: #26768b;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.formulari-comentaris button:hover {
+  background: #1b5969;
+}
+
+.formulari-comentaris button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#estat-comentari {
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+.comentari-correcte {
+  color: #287a42;
+}
+
+.comentari-error {
+  color: #b33434;
+}
