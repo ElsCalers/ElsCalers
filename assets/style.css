@@ -260,6 +260,59 @@ aside a {
 }
 
 /* ========================================
+   COMENTARIS PUBLICATS
+   ======================================== */
+
+.comentaris-publicats {
+  margin-top: 40px;
+  padding-top: 25px;
+  border-top: 1px solid #ddd;
+}
+
+.comentaris-publicats h3 {
+  margin: 0 0 25px;
+  font-size: 19px;
+  font-weight: 500;
+  color: #444;
+}
+
+.comentari {
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.comentari:last-child {
+  border-bottom: none;
+}
+
+.comentari-capcalera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.comentari-autor {
+  font-size: 14px;
+  font-weight: 600;
+  color: #444;
+}
+
+.comentari-data {
+  font-size: 12px;
+  color: #999;
+}
+
+.comentari-text {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #555;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
    FORMULARI DE COMENTARIS
    ======================================== */
 
@@ -323,134 +376,4 @@ aside a {
   box-sizing: border-box;
 }
 
-.formulari-comentaris textarea {
-  min-height: 150px;
-  resize: vertical;
-}
-
-.formulari-comentaris input:focus,
-.formulari-comentaris textarea:focus {
-  outline: 2px solid var(--link);
-  outline-offset: 1px;
-  border-color: var(--link);
-}
-
-.formulari-comentaris .comentaris-avis {
-  margin: 18px 0 15px;
-  color: #888;
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.formulari-comentaris button {
-  align-self: flex-start;
-  width: auto;
-  margin: 5px 0 0;
-  padding: 11px 24px;
-  background: var(--link);
-  color: #fff;
-  border: none;
-  border-radius: 4px;
-  font-family: inherit;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.formulari-comentaris button:hover {
-  background: #1b5969;
-}
-
-.formulari-comentaris button:disabled {
-  opacity: 0.6;
-  cursor: wait;
-}
-
-#estat-comentari {
-  width: 100%;
-  margin: 15px 0 0;
-  text-align: left;
-  font-size: 13px;
-}
-
-.comentari-correcte {
-  color: #287a42;
-}
-
-.comentari-error {
-  color: #b33434;
-}
-
-/* ========================================
-   PEU DE PÀGINA
-   ======================================== */
-
-footer {
-  padding: 25px 30px;
-  text-align: center;
-  color: #999;
-  font-size: 12px;
-  border-top: 1px solid var(--line);
-}
-
-/* ========================================
-   DISSENY RESPONSIVE
-   ======================================== */
-
-@media (max-width: 800px) {
-
-  .columns {
-    grid-template-columns: minmax(0, 1fr) 220px;
-    gap: 25px;
-    padding: 25px;
-  }
-
-  .header h1 {
-    font-size: 40px;
-  }
-
-}
-
-@media (max-width: 650px) {
-
-  .site {
-    width: 100%;
-  }
-
-  .header {
-    padding: 35px 15px 24px;
-  }
-
-  .header h1 {
-    font-size: 36px;
-  }
-
-  .topnav a {
-    padding: 10px 12px;
-  }
-
-  .columns {
-    display: block;
-    padding: 22px 18px;
-  }
-
-  .teaser h2,
-  .article h2 {
-    font-size: 23px;
-  }
-
-  aside {
-    margin-top: 32px;
-    padding-top: 26px;
-    border-top: 1px solid var(--line);
-  }
-
-  .formulari-comentaris {
-    max-width: 100%;
-  }
-
-  .formulari-comentaris input,
-  .formulari-comentaris textarea {
-    font-size: 16px;
-  }
-
-}
+.formulari-
