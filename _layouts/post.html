@@ -252,3 +252,169 @@ import Fuse from "https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.min.mjs";
 
 })();
 </script>
+
+<!-- FORMULARI DE COMENTARIS D'ELS CALERS -->
+
+<section class="formulari-comentaris" id="deixa-un-comentari">
+
+  <h3>Deixa un comentari</h3>
+
+  <p class="comentaris-introduccio">
+    Tens alguna pregunta, reflexió o aportació sobre aquest article?
+    Pots deixar el teu comentari aquí.
+  </p>
+
+  <form
+    id="formulari-comentari"
+    action="https://formspree.io/f/mrpkdzbd"
+    method="POST"
+  >
+
+    <!-- Identificació de l'article -->
+
+    <input
+      type="hidden"
+      name="article"
+      value="{{ page.title | escape }}"
+    >
+
+    <input
+      type="hidden"
+      name="url_article"
+      value="{{ page.url | absolute_url }}"
+    >
+
+    <!-- Nom -->
+
+    <label for="comentari-nom">
+      Nom o pseudònim *
+    </label>
+
+    <input
+      type="text"
+      id="comentari-nom"
+      name="nom"
+      maxlength="80"
+      autocomplete="name"
+      required
+    >
+
+    <!-- Correu electrònic -->
+
+    <label for="comentari-email">
+      Correu electrònic (opcional)
+    </label>
+
+    <input
+      type="email"
+      id="comentari-email"
+      name="email"
+      autocomplete="email"
+    >
+
+    <!-- Text del comentari -->
+
+    <label for="comentari-text">
+      Comentari *
+    </label>
+
+    <textarea
+      id="comentari-text"
+      name="comentari"
+      rows="6"
+      maxlength="5000"
+      required
+    ></textarea>
+
+    <p class="comentaris-avis">
+      Els comentaris es revisen abans de publicar-se.
+      El correu electrònic no es mostrarà públicament.
+      Les dades del formulari s'envien a Formspree per gestionar-ne la recepció.
+    </p>
+
+    <button type="submit" id="boto-comentari">
+      Envia el comentari
+    </button>
+
+    <p
+      id="estat-comentari"
+      role="status"
+      aria-live="polite"
+    ></p>
+
+  </form>
+
+</section>
+
+<!-- ENVIAMENT AJAX -->
+
+<script>
+(function () {
+
+  const formulari = document.getElementById("formulari-comentari");
+  const boto = document.getElementById("boto-comentari");
+  const estat = document.getElementById("estat-comentari");
+
+  if (!formulari || !boto || !estat) return;
+
+  formulari.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    if (!formulari.reportValidity()) return;
+
+    boto.disabled = true;
+    boto.textContent = "Enviant...";
+    estat.textContent = "";
+
+    const dades = new FormData(formulari);
+
+    try {
+
+      const resposta = await fetch(formulari.action, {
+        method: "POST",
+        body: dades,
+        headers: {
+          "Accept": "application/json"
+        }
+      });
+
+      if (resposta.ok) {
+
+        formulari.reset();
+
+        estat.textContent =
+          "Gràcies! El teu comentari s'ha enviat correctament. " +
+          "El revisaré abans de publicar-lo.";
+
+        estat.className = "comentari-correcte";
+
+      } else {
+
+        estat.textContent =
+          "No s'ha pogut enviar el comentari. " +
+          "Torna-ho a provar més tard.";
+
+        estat.className = "comentari-error";
+
+      }
+
+    } catch (error) {
+
+      estat.textContent =
+        "Hi ha hagut un problema de connexió. " +
+        "Comprova la connexió i torna-ho a provar.";
+
+      estat.className = "comentari-error";
+
+    } finally {
+
+      boto.disabled = false;
+      boto.textContent = "Envia el comentari";
+
+    }
+
+  });
+
+})();
+</script>
