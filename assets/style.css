@@ -1,49 +1,275 @@
-:root { --text:#333; --muted:#777; --link:#26768b; --line:#e7e7e7; --paper:#fff; --background:#f6f6f6; }
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body { margin:0; background:var(--background); color:var(--text); font-family:Arial,Helvetica,sans-serif; font-size:15px; line-height:1.7; }
-a { color:var(--link); text-decoration:none; }
-a:hover, a:focus-visible { text-decoration:underline; }
-.site { max-width:1140px; min-height:100vh; margin:0 auto; background:var(--paper); }
-.header { padding:48px 30px 29px; text-align:center; }
-.header h1 { margin:0; font-size:48px; line-height:1.15; font-weight:400; letter-spacing:-1px; }
-.header h1 a { color:#303030; }
-.header p { margin:8px 0 0; color:#888; font-size:15px; }
-.topnav { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:0; padding:0 15px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-.topnav a { display:inline-block; padding:14px 18px; color:#555; font-size:14px; }
-.topnav a:hover { color:var(--link); background:#f8f8f8; text-decoration:none; }
-.columns { display:grid; grid-template-columns:minmax(0,1fr) 265px; gap:44px; padding:35px 42px 42px; }
-main { min-width:0; }
-.teaser, .article { margin:0 0 34px; padding:0 0 32px; border-bottom:1px solid var(--line); }
-.teaser h2, .article h2 { margin:0 0 8px; font-size:26px; font-weight:400; line-height:1.35; }
-.teaser h2 a { color:#343434; }
-.teaser h2 a:hover { color:var(--link); }
-.date { margin:0 0 15px; color:#999; font-size:13px; }
-.resum { margin:12px 0 15px; line-height:1.8; overflow-wrap:anywhere; }
-.resum p { margin:0 0 12px; }
-.teaser > p:last-child { margin:16px 0 0; font-size:14px; }
-.tags { margin:16px 0 8px; color:#888; font-size:12px; }
-.tags span { display:inline-block; margin-right:12px; }
-.older { text-align:right; padding:0 0 18px; }
-aside { color:#666; font-size:14px; }
-aside section { margin:0 0 34px; }
-aside h3 { margin:0 0 14px; padding:0 0 9px; color:#444; font-size:15px; font-weight:600; border-bottom:1px solid var(--line); }
-aside p { margin:8px 0; }
-aside a { display:block; margin:7px 0; }
-.post-body { overflow-wrap:anywhere; }
-.post-body img { max-width:100%; height:auto; }
-.post-body iframe, .post-body video { max-width:100%; }
-.post-body table { display:block; max-width:100%; overflow-x:auto; }
-.post-body p { margin:0 0 16px; }
-footer { padding:25px 30px; text-align:center; color:#999; font-size:12px; border-top:1px solid var(--line); }
-@media(max-width:800px) { .columns { grid-template-columns:minmax(0,1fr) 220px; gap:25px; padding:25px; } .header h1 { font-size:40px; } }
-@media(max-width:650px) { .site { width:100%; } .header { padding:35px 15px 24px; } .header h1 { font-size:36px; } .topnav a { padding:10px 12px; } .columns { display:block; padding:22px 18px; } .teaser h2, .article h2 { font-size:23px; } aside { margin-top:32px; padding-top:26px; border-top:1px solid var(--line); } }
-/* FORMULARI DE COMENTARIS */
+/* ========================================
+   ELS CALERS - ESTILS GENERALS
+   ======================================== */
+
+:root {
+  --text: #333;
+  --muted: #777;
+  --link: #26768b;
+  --line: #e7e7e7;
+  --paper: #fff;
+  --background: #f6f6f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+}
+
+/* ========================================
+   CONTENIDOR PRINCIPAL
+   ======================================== */
+
+.site {
+  max-width: 1140px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--paper);
+}
+
+/* ========================================
+   CAPÇALERA
+   ======================================== */
+
+.header {
+  padding: 48px 30px 29px;
+  text-align: center;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 48px;
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: -1px;
+}
+
+.header h1 a {
+  color: #303030;
+}
+
+.header p {
+  margin: 8px 0 0;
+  color: #888;
+  font-size: 15px;
+}
+
+/* ========================================
+   MENÚ PRINCIPAL
+   ======================================== */
+
+.topnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 0 15px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.topnav a {
+  display: inline-block;
+  padding: 14px 18px;
+  color: #555;
+  font-size: 14px;
+}
+
+.topnav a:hover {
+  color: var(--link);
+  background: #f8f8f8;
+  text-decoration: none;
+}
+
+/* ========================================
+   DISTRIBUCIÓ PRINCIPAL
+   ======================================== */
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 265px;
+  gap: 44px;
+  padding: 35px 42px 42px;
+}
+
+main {
+  min-width: 0;
+}
+
+/* ========================================
+   ARTICLES I PORTADA
+   ======================================== */
+
+.teaser,
+.article {
+  margin: 0 0 34px;
+  padding: 0 0 32px;
+  border-bottom: 1px solid var(--line);
+}
+
+.teaser h2,
+.article h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.teaser h2 a {
+  color: #343434;
+}
+
+.teaser h2 a:hover {
+  color: var(--link);
+}
+
+.date {
+  margin: 0 0 15px;
+  color: #999;
+  font-size: 13px;
+}
+
+.resum {
+  margin: 12px 0 15px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.resum p {
+  margin: 0 0 12px;
+}
+
+.teaser > p:last-child {
+  margin: 16px 0 0;
+  font-size: 14px;
+}
+
+/* ========================================
+   ETIQUETES
+   ======================================== */
+
+.tags {
+  margin: 16px 0 8px;
+  color: #888;
+  font-size: 12px;
+}
+
+.tags span {
+  display: inline-block;
+  margin-right: 12px;
+}
+
+.teaser .tags a {
+  display: inline-block;
+  margin-right: 12px;
+  color: #888;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.teaser .tags a:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.older {
+  text-align: right;
+  padding: 0 0 18px;
+}
+
+/* ========================================
+   BARRA LATERAL
+   ======================================== */
+
+aside {
+  color: #666;
+  font-size: 14px;
+}
+
+aside section {
+  margin: 0 0 34px;
+}
+
+aside h3 {
+  margin: 0 0 14px;
+  padding: 0 0 9px;
+  color: #444;
+  font-size: 15px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+}
+
+aside p {
+  margin: 8px 0;
+}
+
+aside a {
+  display: block;
+  margin: 7px 0;
+}
+
+/* ========================================
+   CONTINGUT DELS ARTICLES
+   ======================================== */
+
+.post-body {
+  overflow-wrap: anywhere;
+}
+
+.post-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+.post-body iframe,
+.post-body video {
+  max-width: 100%;
+}
+
+.post-body table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.post-body p {
+  margin: 0 0 16px;
+}
+
+/* ========================================
+   FORMULARI DE COMENTARIS
+   ======================================== */
 
 .formulari-comentaris {
-  margin-top: 40px;
-  padding-top: 25px;
+  width: 100%;
+  max-width: 650px;
+  margin: 40px 0 0;
+  padding: 25px 0 0;
   border-top: 1px solid #ddd;
+  text-align: left;
 }
 
 .formulari-comentaris h3 {
@@ -54,54 +280,78 @@ footer { padding:25px 30px; text-align:center; color:#999; font-size:12px; borde
 }
 
 .formulari-comentaris .comentaris-introduccio {
-  margin-bottom: 22px;
+  margin: 0 0 22px;
   color: #666;
   font-size: 14px;
 }
 
-.formulari-comentaris label {
-  display: block;
-  margin: 16px 0 6px;
-  color: #555;
-  font-size: 14px;
+.formulari-comentaris form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  margin: 0;
+  padding: 0;
 }
 
-.formulari-comentaris input,
+.formulari-comentaris label {
+  display: block;
+  width: 100%;
+  margin: 18px 0 6px;
+  padding: 0;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+}
+
+.formulari-comentaris input:not([type="hidden"]),
 .formulari-comentaris textarea {
   display: block;
   width: 100%;
-  padding: 11px;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 11px 13px;
   border: 1px solid #ccc;
   border-radius: 4px;
+  background: #fff;
+  color: #333;
   font-family: inherit;
   font-size: 14px;
+  line-height: 1.5;
   box-sizing: border-box;
 }
 
 .formulari-comentaris textarea {
+  min-height: 150px;
   resize: vertical;
-  min-height: 130px;
 }
 
 .formulari-comentaris input:focus,
 .formulari-comentaris textarea:focus {
-  outline: 2px solid #26768b;
-  outline-offset: 2px;
+  outline: 2px solid var(--link);
+  outline-offset: 1px;
+  border-color: var(--link);
 }
 
 .formulari-comentaris .comentaris-avis {
-  margin: 15px 0;
+  margin: 18px 0 15px;
   color: #888;
   font-size: 12px;
   line-height: 1.6;
 }
 
 .formulari-comentaris button {
+  align-self: flex-start;
+  width: auto;
+  margin: 5px 0 0;
   padding: 11px 24px;
-  background: #26768b;
-  color: white;
+  background: var(--link);
+  color: #fff;
   border: none;
   border-radius: 4px;
+  font-family: inherit;
   font-size: 14px;
   cursor: pointer;
 }
@@ -116,7 +366,9 @@ footer { padding:25px 30px; text-align:center; color:#999; font-size:12px; borde
 }
 
 #estat-comentari {
-  margin-top: 15px;
+  width: 100%;
+  margin: 15px 0 0;
+  text-align: left;
   font-size: 13px;
 }
 
@@ -126,4 +378,79 @@ footer { padding:25px 30px; text-align:center; color:#999; font-size:12px; borde
 
 .comentari-error {
   color: #b33434;
+}
+
+/* ========================================
+   PEU DE PÀGINA
+   ======================================== */
+
+footer {
+  padding: 25px 30px;
+  text-align: center;
+  color: #999;
+  font-size: 12px;
+  border-top: 1px solid var(--line);
+}
+
+/* ========================================
+   DISSENY RESPONSIVE
+   ======================================== */
+
+@media (max-width: 800px) {
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 25px;
+    padding: 25px;
+  }
+
+  .header h1 {
+    font-size: 40px;
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .site {
+    width: 100%;
+  }
+
+  .header {
+    padding: 35px 15px 24px;
+  }
+
+  .header h1 {
+    font-size: 36px;
+  }
+
+  .topnav a {
+    padding: 10px 12px;
+  }
+
+  .columns {
+    display: block;
+    padding: 22px 18px;
+  }
+
+  .teaser h2,
+  .article h2 {
+    font-size: 23px;
+  }
+
+  aside {
+    margin-top: 32px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line);
+  }
+
+  .formulari-comentaris {
+    max-width: 100%;
+  }
+
+  .formulari-comentaris input,
+  .formulari-comentaris textarea {
+    font-size: 16px;
+  }
+
 }
